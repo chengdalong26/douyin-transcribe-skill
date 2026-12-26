@@ -14,9 +14,11 @@
 
 ### 1. 安装依赖
 
+开始前请确认内容使用授权。按下文的工作流准备 browser-harness 和 ffmpeg，后者用于合并音视频。
+
 ```bash
 # 克隆仓库
-git clone https://github.com/your-username/douyin-transcribe-skill.git
+git clone https://github.com/chengdalong26/douyin-transcribe-skill.git
 cd douyin-transcribe-skill
 
 # 安装 Python 依赖
@@ -46,6 +48,7 @@ export DASHSCOPE_API_KEY="sk-xxxx"
 python scripts/collect_urls.py --sec-user-id "MS4wLjABAAAA..." --output urls.json
 
 # 批量转录（后台运行）
+mkdir -p logs results
 nohup python scripts/batch_transcribe.py --urls urls.json --output results/ > logs/batch.log 2>&1 &
 
 # 查看进度
